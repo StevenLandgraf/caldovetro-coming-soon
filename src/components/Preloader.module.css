@@ -2,104 +2,42 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--nero);
-  color: var(--argento);
+  background: #000; /* the logo's black */
+  color: #fff;
   will-change: transform;
 }
 
+/* The wordmark in the middle, the percentage below it */
 .inner {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  place-items: center;
+  align-content: center;
+  gap: clamp(1.75rem, 4vh, 2.75rem);
   padding-inline: var(--gutter);
 }
 
-.brand {
-  justify-self: start;
-}
-.pct {
-  justify-self: end;
-  font-variant-numeric: tabular-nums;
-}
-
 .mark {
-  position: relative;
-  width: clamp(4.5rem, 8vw, 6.5rem);
-  aspect-ratio: 1;
   display: grid;
-  place-items: center;
-}
-
-/* Thin corner brackets, as in the logo frame */
-.corner {
-  position: absolute;
-  width: 22%;
-  height: 22%;
-  border-color: var(--ottone);
-  border-style: solid;
-  border-width: 0;
-}
-.corner:nth-of-type(1) {
-  top: 0;
-  left: 0;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-.corner:nth-of-type(2) {
-  top: 0;
-  right: 0;
-  border-top-width: 1px;
-  border-right-width: 1px;
-}
-.corner:nth-of-type(3) {
-  bottom: 0;
-  left: 0;
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-}
-.corner:nth-of-type(4) {
-  bottom: 0;
-  right: 0;
-  border-bottom-width: 1px;
-  border-right-width: 1px;
+  width: min(72vw, 22rem);
+  aspect-ratio: 1416 / 461;
 }
 
 .glyph {
   grid-area: 1 / 1;
-  width: 62%;
-  aspect-ratio: 675 / 584;
-  background: rgb(201 201 201 / 0.18);
-  -webkit-mask: var(--signet) center / contain no-repeat;
-  mask: var(--signet) center / contain no-repeat;
+  background: rgb(255 255 255 / 0.16); /* the wordmark, waiting */
+  -webkit-mask: var(--logo-url) center / contain no-repeat;
+  mask: var(--logo-url) center / contain no-repeat;
 }
 
-/* Molten glass: amber rising from the bottom, brighter towards the surface */
+/* White rising from the bottom as the page loads */
 .fill {
-  background: linear-gradient(to top, var(--ambra) 0%, var(--miele) 85%, #f3d48a 100%);
+  background: #fff;
   clip-path: inset(100% 0 0 0);
-  filter: drop-shadow(0 0 10px rgb(217 164 65 / 0.45));
 }
 
-@media (max-width: 560px) {
-  .inner {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto;
-    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
-  }
-  .mark {
-    grid-row: 1;
-    grid-column: 1 / -1;
-    justify-self: center;
-    align-self: center;
-  }
-  .brand {
-    grid-row: 2;
-    grid-column: 1;
-  }
-  .pct {
-    grid-row: 2;
-    grid-column: 2;
-  }
+.pct {
+  color: rgb(255 255 255 / 0.55);
+  font-variant-numeric: tabular-nums;
 }

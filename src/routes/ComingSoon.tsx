@@ -42,7 +42,7 @@ function useHeroImage() {
 /**
  * One screen: the home hero with its light shader (the startup light-on, the watery cursor
  * ripples and lens), the wordmark, and "Coming soon" — which arrives as the light comes up
- * (lines draw out, the words wipe in from a soft blur) and then catches a slow glint.
+ * (lines draw out, the words wipe in from the centre) and then catches a slow glint.
  * Without WebGL (or with reduced motion) the lit photo shows and everything is in place.
  */
 export function ComingSoon() {
@@ -63,7 +63,8 @@ export function ComingSoon() {
       const tracking = getComputedStyle(word).letterSpacing // final value from the CSS (smaller on phones)
       gsap.set(logo, { autoAlpha: 0, y: -10 })
       gsap.set([left, right], { scaleX: 0 })
-      gsap.set(word, { clipPath: 'inset(0 50% 0 50%)', filter: 'blur(10px)', autoAlpha: 0, letterSpacing: '0.7em' })
+      // Crisp from the first frame: a wipe from the centre and easing tracking, no blur
+      gsap.set(word, { clipPath: 'inset(0 50% 0 50%)', autoAlpha: 0, letterSpacing: '0.7em' })
       introDone.then(() => {
         // The light starts coming up ~2.2 s after the veil lifts; the words follow it
         const tl = gsap.timeline({ delay: 1.1 })
@@ -72,13 +73,12 @@ export function ComingSoon() {
           word,
           {
             clipPath: 'inset(0 0% 0 0%)',
-            filter: 'blur(0px)',
             autoAlpha: 1,
             letterSpacing: tracking,
             duration: 2.4,
             ease: 'cv.out',
-            // Hand back to the CSS (its drop shadow and tracking)
-            clearProps: 'clipPath,filter,letterSpacing',
+            // Hand back to the CSS (its tracking)
+            clearProps: 'clipPath,letterSpacing',
           },
           1.6,
         )

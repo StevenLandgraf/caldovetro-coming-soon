@@ -1,6 +1,6 @@
 .logo {
   display: block;
-  aspect-ratio: 3600 / 1189;
+  aspect-ratio: 1416 / 461; /* the cropped wordmark (src/assets/logo.svg) */
   width: 100%;
   background: currentColor;
   -webkit-mask: var(--logo-url) center / contain no-repeat;

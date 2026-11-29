@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import signetUrl from '../assets/signet.svg'
+import logoUrl from '../assets/logo.svg'
 import { de } from '../content/de'
 import { gsap, lockScroll, markIntroDone, prefersReducedMotion } from '../lib/motion'
 import s from './Preloader.module.css'
@@ -23,8 +23,9 @@ function loadImage(src: string) {
 }
 
 /**
- * First visit per session: Nero screen, the script C fills with amber from the bottom
- * like molten glass, brand name left, 0–100 % right. Then the veil lifts.
+ * First visit per session, in the logo's own black and white: the wordmark sits dimmed in
+ * the middle and fills with white from the bottom as the page loads, 0–100 % below it.
+ * Then the veil lifts.
  */
 export function Preloader() {
   const [show] = useState(() => {
@@ -100,15 +101,11 @@ export function Preloader() {
   if (gone) return null
   return (
     <div ref={root} className={s.preloader} role="status" aria-label={de.a11y.loading}>
-      <div className={s.inner}>
-        <span className={`label ${s.brand}`}>{de.preloader.brand}</span>
+      <div className={s.inner} style={{ ['--logo-url' as string]: `url("${logoUrl}")` }}>
+        <span className="visually-hidden">{de.preloader.brand}</span>
         <div className={s.mark} aria-hidden="true">
-          <i className={s.corner} />
-          <i className={s.corner} />
-          <i className={s.corner} />
-          <i className={s.corner} />
-          <span className={s.glyph} style={{ ['--signet' as string]: `url("${signetUrl}")` }} />
-          <span ref={fill} className={`${s.glyph} ${s.fill}`} style={{ ['--signet' as string]: `url("${signetUrl}")` }} />
+          <span className={s.glyph} />
+          <span ref={fill} className={`${s.glyph} ${s.fill}`} />
         </div>
         <span className={`label ${s.pct}`}>
           <span ref={pct}>00</span>&thinsp;%
