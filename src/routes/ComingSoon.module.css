@@ -1,0 +1,143 @@
+/* One full screen in Nero; the scene fills it like the home hero. */
+.page {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 30rem;
+  overflow: hidden;
+  background: var(--nero);
+  color: var(--argento);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  transition: opacity 0.6s var(--ease-soft);
+}
+/* While WebGL loads, keep the lit photo hidden (the shader starts dark).
+   With WebGL off (fallback / reduced motion) the photo simply shows. */
+.page[data-gl='pending'] .img,
+.page[data-gl='ready'] .img {
+  opacity: 0;
+}
+
+/* Portrait screens get the upright version of the scene (ComingSoon.tsx), full bleed.
+   Same framing as the shader's focus. */
+@media (max-aspect-ratio: 4/5) {
+  .img {
+    object-position: 53% 55%;
+  }
+}
+
+/* The home hero's soft fade at top and bottom, a little deeper at the bottom for the words */
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(26 26 26 / 0.55), transparent 18%),
+    linear-gradient(to top, rgb(26 26 26 / 0.88), transparent 32%);
+}
+
+.logo {
+  position: absolute;
+  z-index: 2;
+  top: calc(1.4rem + env(safe-area-inset-top, 0px));
+  left: var(--gutter);
+  width: clamp(7.5rem, 11vw, 10rem);
+  color: var(--argento);
+}
+
+/* ——— "Coming soon": brass hairlines, wide display caps, a slow glint ——— */
+.soon {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: calc(clamp(2.25rem, 8vh, 5rem) + env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.2vw, 1.9rem);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.line {
+  display: block;
+  width: clamp(2.5rem, 7vw, 6rem);
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgb(207 169 104 / 0.85));
+  transform-origin: right center;
+}
+.lineRight {
+  background: linear-gradient(to left, transparent, rgb(207 169 104 / 0.85));
+  transform-origin: left center;
+}
+.word {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.05rem, 1.55vw, 1.45rem);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em; /* the tracking after the last letter would push it off centre */
+  line-height: 1;
+  /* Warm brass to pale champagne; the band of light is moved by .glint */
+  background: linear-gradient(100deg, #c9a46a 0%, #eadcbf 38%, #fff8ec 50%, #eadcbf 62%, #c9a46a 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgb(20 18 16 / 0.75));
+}
+/* Once the words are in: light passes across them now and then, like through glass */
+.glint .word {
+  animation: glint 7s var(--ease-soft) infinite;
+}
+@keyframes glint {
+  0%,
+  35% {
+    background-position: 100% 0;
+  }
+  75%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glint .word {
+    animation: none;
+  }
+}
+:global(.force-reduced-motion) .glint .word {
+  animation: none;
+}
+
+@media (max-width: 560px) {
+  .word {
+    letter-spacing: 0.34em;
+    margin-right: -0.34em;
+  }
+}
+
+/* Portrait: just under the scene's fade, not at the very bottom of a tall screen */
+/* Portrait: the words sit on the bright floor of the close-up, so the bottom shade runs deeper */
+@media (max-aspect-ratio: 4/5) {
+  .page::after {
+    background:
+      linear-gradient(to bottom, rgb(26 26 26 / 0.6), transparent 20%),
+      linear-gradient(to top, rgb(26 26 26 / 0.92), rgb(26 26 26 / 0.55) 16%, transparent 34%);
+  }
+  .soon {
+    bottom: calc(clamp(2.5rem, 7svh, 4rem) + env(safe-area-inset-bottom, 0px));
+  }
+}
