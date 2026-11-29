@@ -1,5 +1,9 @@
 /* One full screen in Nero; the scene fills it like the home hero. */
 .page {
+  /* The cream of the lit glass block (sampled from the rendered scene), for the wordmark
+     and "Coming soon" */
+  --cream: #f1dcbc;
+  --cream-bright: #fbecd4;
   position: relative;
   height: 100vh;
   height: 100svh;
@@ -52,13 +56,13 @@
   top: calc(1.5rem + env(safe-area-inset-top, 0px));
   left: var(--gutter);
   width: clamp(11rem, 16vw, 16.5rem);
-  color: #fff;
-  /* Difference: the white wordmark inverts what lies under it, white on the dark room,
-     dark where it crosses the light beam */
+  color: var(--cream);
+  /* Difference: the wordmark inverts what lies under it, cream on the dark room, dark where
+     it crosses the light beam */
   mix-blend-mode: difference;
 }
 
-/* ——— "Coming soon": in the logo's white, hairlines, wide display caps, a slow glint ——— */
+/* ——— "Coming soon": in the block's cream like the logo, hairlines, wide caps, a slow glint ——— */
 .soon {
   position: absolute;
   z-index: 2;
@@ -90,11 +94,11 @@
   display: block;
   width: clamp(2.5rem, 7vw, 6rem);
   height: 1px;
-  background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.8));
+  background: linear-gradient(to right, transparent, var(--cream));
   transform-origin: right center;
 }
 .lineRight {
-  background: linear-gradient(to left, transparent, rgb(255 255 255 / 0.8));
+  background: linear-gradient(to left, transparent, var(--cream));
   transform-origin: left center;
 }
 .word {
@@ -105,8 +109,8 @@
   letter-spacing: 0.42em;
   margin-right: -0.42em; /* the tracking after the last letter would push it off centre */
   line-height: 1;
-  /* The logo's white, resting a touch softer; the band of full white is moved by .glint */
-  background: linear-gradient(100deg, rgb(255 255 255 / 0.82) 0%, rgb(255 255 255 / 0.9) 38%, #fff 50%, rgb(255 255 255 / 0.9) 62%, rgb(255 255 255 / 0.82) 100%);
+  /* The block's cream; the glint sweeps a brighter cream across it (.glint) */
+  background: linear-gradient(100deg, var(--cream) 0%, var(--cream) 38%, var(--cream-bright) 50%, var(--cream) 62%, var(--cream) 100%);
   background-size: 260% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
