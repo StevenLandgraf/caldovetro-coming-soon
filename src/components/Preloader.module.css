@@ -20,13 +20,13 @@
 
 .mark {
   display: grid;
-  width: min(72vw, 22rem);
-  aspect-ratio: 1416 / 461;
+  width: min(44vw, 13rem);
+  aspect-ratio: 900 / 901;
 }
 
 .glyph {
   grid-area: 1 / 1;
-  background: rgb(255 255 255 / 0.16); /* the wordmark, waiting */
+  background: rgb(255 255 255 / 0.16); /* the monogram, waiting */
   -webkit-mask: var(--logo-url) center / contain no-repeat;
   mask: var(--logo-url) center / contain no-repeat;
 }

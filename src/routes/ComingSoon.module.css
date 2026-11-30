@@ -55,7 +55,7 @@
   z-index: 2;
   top: calc(1.5rem + env(safe-area-inset-top, 0px));
   left: var(--gutter);
-  width: clamp(11rem, 16vw, 16.5rem);
+  width: clamp(14rem, 20vw, 21rem);
   color: var(--cream);
   /* Difference: the wordmark inverts what lies under it, cream on the dark room, dark where
      it crosses the light beam */
@@ -168,6 +168,6 @@
     right: 0;
     margin-inline: auto;
     top: calc(2rem + env(safe-area-inset-top, 0px));
-    width: min(66vw, 19rem);
+    width: min(78vw, 21rem);
   }
 }

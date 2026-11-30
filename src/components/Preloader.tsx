@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import logoUrl from '../assets/logo.svg'
+import logoUrl from '../assets/logo-monogram.png'
 import { de } from '../content/de'
 import { gsap, lockScroll, markIntroDone, prefersReducedMotion } from '../lib/motion'
 import s from './Preloader.module.css'
@@ -23,7 +23,7 @@ function loadImage(src: string) {
 }
 
 /**
- * First visit per session, in the logo's own black and white: the wordmark sits dimmed in
+ * First visit per session, in the logo's own black and white: the CV monogram sits dimmed in
  * the middle and fills with white from the bottom as the page loads, 0–100 % below it.
  * Then the veil lifts.
  */
